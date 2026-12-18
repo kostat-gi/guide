@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>외국인 상담 길잡이</title>
-<meta name="claude:search" content="A multilingual help guide for foreign workers, built like a subway route map: tap a topic line, then a keyword stop, to reach short case summaries with detailed explanations. Includes keyword search and a language switch for Korean, English, Chinese, Vietnamese, Filipino and Russian. A QR-friendly mobile FAQ and wayfinding page.">
+<meta name="claude:search" content="A multilingual help guide for foreign workers, built like a subway route map: tap a topic line, then a keyword stop, to reach short case summaries. Includes keyword search and a language switch for Korean, English, Chinese, Vietnamese, Filipino and Russian. A QR-friendly mobile FAQ and wayfinding page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
@@ -211,7 +211,6 @@ function caseView(id){const c=D.cases[id];if(!c)return home();const o=c[lang]||c
   crumbs([['c-'+t.id,L(t.label)],['k-'+t.id+'-'+s.id,L(s.label)]]);
   $('#view').innerHTML='<article class="case"><h2>'+esc(o.t)+'</h2><div class="sit"><h3>'+esc(u('sit'))+'</h3><p>'+esc(o.s)+'</p></div><div class="keys"><h3>'+esc(u('key'))+'</h3><ol>'+o.p.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol></div>'+
   '<div class="also"><h3>'+esc(u('also'))+'</h3><div class="chips">'+ow.map(([a,b])=>'<button style="background:'+a.color+'" data-go="k-'+a.id+'-'+b.id+'">'+esc(L(a.label))+' › '+esc(L(b.label))+'</button>').join('')+'</div></div>'+
-  (c.d&&c.d[lang]?'<details class="orig det" open><summary>'+esc(u('det'))+'</summary><div class="detb"><h4>'+esc(u('dq'))+'</h4><p>'+esc(c.d[lang].q)+'</p><h4>'+esc(u('da'))+'</h4><ol>'+c.d[lang].a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p class="note2">'+esc(u('ai'))+'</p></div></details>':'')+
   '</article>';}
 const nz=s=>String(s).toLowerCase().normalize('NFKC').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 let IDX=null;
